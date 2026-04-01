@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SymptoAI - Admin Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-dashboard { display: none; }
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 2rem; color: #fff; }
+        .data-table th, .data-table td { padding: 1rem; border-bottom: 1px solid var(--card-border); text-align: left; }
+        .data-table th { background: rgba(0,255,204,0.1); color: var(--primary-color); }
+        .data-table img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; }
+        .btn-small { padding: 0.5rem 1rem; font-size: 0.9rem; background: #ff4d4d; border: none; color: white; cursor: pointer; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">➔ Back to Home</a>
+    </nav>
+
+    <div class="container" style="max-width: 900px;">
+        <header>
+            <h1>Admin Portal</h1>
+            <p>Manage Illnesses and Remedies</p>
+        </header>
+
+        <!-- Login Section -->
+        <section id="loginSection" class="glass-panel" style="max-width: 400px; margin: 0 auto;">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Enter password">
+            </div>
+            <button class="btn" style="width: 100%" onclick="login()">Login</button>
+            <div id="loginError" class="error-msg"></div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboardSection" class="admin-dashboard">
+            <div class="glass-panel" style="margin-bottom: 2rem;">
+                <h2 style="color: var(--primary-color); margin-bottom: 1.5rem;">Add New Illness</h2>
+                <form id="addForm" onsubmit="addIllness(event)">
+                    <div class="form-group">
+                        <label>Illness Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Symptoms (comma separated)</label>
+                        <textarea id="symptoms" required style="min-height: 80px;"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Ayurvedic Solution</label>
+                        <textarea id="ayurvedic" required style="min-height: 80px;"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Medical Solution</label>
+                        <textarea id="medical" required style="min-height: 80px;"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Home Remedies</label>
+                        <textarea id="home" required style="min-height: 80px;"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Image Upload</label>
+                        <input type="file" id="imageFile" accept="image/*">
+                    </div>
+                    <button type="submit" class="btn">Add to Database</button>
+                    <div id="addError" class="error-msg"></div>
+                </form>
+            </div>
+
+            <div class="glass-panel">
+                <h2 style="color: var(--secondary-color);">Manage Database</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Symptoms</th>
+                            <th>Ayurvedic Solution</th>
+                            <th>Medical Solution</th>
+                            <th>Home Remedies</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dataTableBody">
+                        <!-- Rows populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

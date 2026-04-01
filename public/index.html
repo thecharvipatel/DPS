@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SymptoAI - Advanced Disease Prediction</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="admin.html">Admin Login ➔</a>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>SymptoAI Prediction</h1>
+            <p>Describe your symptoms and our AI will analyze your condition</p>
+        </header>
+
+        <section class="predictor-form glass-panel">
+            <textarea id="symptomsInput" placeholder="E.g., I have a high fever, severe headache, and joint pain..."></textarea>
+            <button class="btn" onclick="predictIllness()">Analyze Symptoms</button>
+            <div id="loader" class="loader"></div>
+            <div id="errorMsg" class="error-msg"></div>
+        </section>
+
+        <section class="glass-panel" style="animation: fadeInUp 1s ease-out;">
+            <h2 style="text-align: center; color: var(--primary-color); margin-bottom: 1.5rem;">Or Select a Common Illness</h2>
+            <div class="illness-grid" id="illnessGrid">
+                <!-- Cards populated dynamically -->
+            </div>
+        </section>
+
+        <section id="resultSection" class="glass-panel result-section">
+            <div class="result-header">
+                <img id="illnessImage" src="" alt="Illness Image">
+                <div>
+                    <h2 class="illness-name" id="illnessName">Illness Name</h2>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;" id="matchedSymptoms">Matched symptoms will appear here.</p>
+                </div>
+            </div>
+
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <h3 style="color: var(--primary-color);">🌿 Ayurvedic Solution</h3>
+                    <p id="ayurvedicSolution">Solution text goes here.</p>
+                </div>
+                
+                <div class="solution-card">
+                    <h3 style="color: var(--success);">💊 Medical Solution</h3>
+                    <p id="medicalSolution">Solution text goes here.</p>
+                </div>
+
+                <div class="solution-card">
+                    <h3 style="color: var(--warning);">🏡 Home Remedies</h3>
+                    <p id="homeRemedies">Solution text goes here.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
